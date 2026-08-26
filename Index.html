@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember Client | The Next-Gen Minecraft Performance Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-card: rgba(14, 16, 23, 0.7);
+      --accent: #ff7a18;
+      --accent-glow: rgba(255, 122, 24, 0.4);
+      --accent-dim: rgba(255, 122, 24, 0.12);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.18);
+      --discord: #5865F2;
+      --emerald: #10b981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Background Ambient Lights */
+    .glow-top {
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 122, 24, 0.25) 0%, transparent 70%);
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 6, 8, 0.75);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #ff9e44, #ff5714);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn-nav {
+      background: var(--text);
+      color: #050608;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-nav:hover {
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 90px auto 70px;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .tagline-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(255, 122, 24, 0.3);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #fff 30%, #ff9e44 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ff9e44, #ff5714);
+      color: #0b0c10;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 14px 32px;
+      border-radius: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px var(--accent-glow);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(255, 122, 24, 0.6);
+    }
+    .btn-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(88, 101, 242, 0.15);
+      border: 1px solid rgba(88, 101, 242, 0.3);
+      color: #c7d2fe;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-discord:hover {
+      background: rgba(88, 101, 242, 0.3);
+      color: #fff;
+      border-color: var(--discord);
+    }
+    .sub-download {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+     /* Features Grid */
+    .features {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(20px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hi);
+    }
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Banner */
+    .cta-banner {
+      max-width: 1150px;
+      margin: 80px auto 100px;
+      padding: 45px 35px;
+      background: radial-gradient(circle at 100% 50%, rgba(255, 122, 24, 0.15), transparent 60%), #0c0e14;
+      border: 1px solid var(--border-hi);
+      border-radius: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .cta-banner h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .cta-banner p {
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-top"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-badge">🔥</div>
+        <span>EMBER CLIENT</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="https://discord.gg/YOUR_INVITE_CODE" target="_blank">Community</a>
+        <a href="https://github.com/aryansxs9-crypto/Ember-Launch" target="_blank">GitHub</a>
+        <a href="#download" class="btn-nav">Get Client</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="download">
+    <div class="tagline-chip">✨ Ember Client v1.0.1 Released</div>
+    <h1>Built for <span>Extreme Performance</span> & Zero Friction.</h1>
+    <p>A modern, lightweight Minecraft launcher packed with G1GC memory optimization, 1-click Modrinth mods, and live Discord Rich Presence.</p>
+    
+    <div class="hero-actions">
+      <a href="https://github.com/aryansxs9-crypto/Ember-Launch/releases/latest" class="btn-primary" id="downloadBtn">
+        <span>⬇️ Download for Windows</span>
+      </a>
+      <a href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" class="btn-discord">
+        <span>💬 Join Discord</span>
+      </a>
+    </div>
+    <div class="sub-download">Compatible with Windows 10/11 • 64-bit Installer</div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="features" id="features">
+    <div class="section-title">
+      <h2>Why Choose Ember?</h2>
+      <p>Engineered from the ground up for maximum FPS and clean design.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Ultra FPS Optimizer</h3>
+        <p>Preconfigured with low-latency garbage collection (G1GC) and JVM flags to prevent lag spikes and maximize frame rates.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <h3>In-Built Mods Hub</h3>
+        <p>Directly search and 1-click install mods (Sodium, Iris, Lithium, FerriteCore) via the Modrinth API without leaving the client.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎮</div>
+        <h3>Discord Rich Presence</h3>
+        <p>Show your in-game name, current version, and live session timers on your Discord profile automatically.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Universal Manifest</h3>
+        <p>Seamlessly select and play any official Minecraft release from 1.0 to 1.21+ with Fabric, Forge, or Vanilla engines.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>Silent Auto-Updates</h3>
+        <p>Always stay on the latest build. Electron auto-updater pulls releases directly from GitHub silently in the background.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>3D Skin Customizer</h3>
+        <p>Interactive 3D avatar viewport with real-time walking animations and custom `.png` skin drag-and-drop loading.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div>
+      <h3>Ready to elevate your game?</h3>
+      <p>Join thousands of players enjoying smooth gameplay and easy modding.</p>
+    </div>
+    <a href="https://github.com/aryansxs9-crypto/Ember-Launch/releases/latest" class="btn-primary">Download Ember Free</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Ember Client. Not affiliated with Mojang Studios or Microsoft.</p>
+  </footer>
+
+  <script>
+    // Dynamically fetch latest .exe download link from GitHub
+    async function fetchLatestRelease() {
+      try {
+        const res = await fetch('https://api.github.com/repos/aryansxs9-crypto/Ember-Launch/releases/latest');
+        const data = await res.json();
+        const exeAsset = data.assets.find(a => a.name.endsWith('.exe'));
+        if (exeAsset) {
+          const btn = document.getElementById('downloadBtn');
+          btn.href = exeAsset.browser_download_url;
+        }
+      } catch (e) {}
+    }
+    fetchLatestRelease();
+  </script>
+</body>
+</html>
