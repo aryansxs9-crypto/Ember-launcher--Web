@@ -1,388 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="Fc_1H2REj4I9O-Jl87P1XAXupDmKOLoYThd0uQks2-g" />
-  <title>Cinder Client | The Next-Gen Minecraft Performance Launcher</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #050608;
-      --bg-card: rgba(14, 16, 23, 0.7);
-      --accent: #ff6a00;
-      --accent-glow: rgba(255, 106, 0, 0.4);
-      --accent-dim: rgba(255, 106, 0, 0.12);
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(255, 255, 255, 0.18);
-      --discord: #5865F2;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="Fc_1H2REj4I9O-Jl87P1XAXupDmKOLoYThd0uQks2-g" />
+<title>Cinder Client | The Next-Gen Performance Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
+<style>
+  :root {
+    --bg: #000000;
+    --panel: #09090b;
+    --border: #27272a;
+    --text-main: #ededed;
+    --text-dim: #a1a1aa;
+    --cinder: #ff5500;
+    --cinder-dim: rgba(255, 85, 0, 0.15);
+    --radius: 20px;
+  }
 
-    .glow-top {
-      position: absolute;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(255, 106, 0, 0.25) 0%, transparent 70%);
-      filter: blur(100px);
-      z-index: 0;
-      pointer-events: none;
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      background: rgba(5, 6, 8, 0.75);
-    }
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 24px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
-    }
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(135deg, #ff8c00, #e52e71);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: #fff; }
-    .btn-nav {
-      background: var(--text);
-      color: #050608;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-    .btn-nav:hover {
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
-      transform: translateY(-1px);
-    }
+  /* Effects */
+  .noise { position: fixed; inset: -50%; width: 200%; height: 200%; pointer-events: none; z-index: 9999; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); animation: noise 8s steps(10) infinite; }
+  @keyframes noise { 0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-5%, -5%); } 20% { transform: translate(-10%, 5%); } 30% { transform: translate(5%, -10%); } 40% { transform: translate(-5%, 15%); } 50% { transform: translate(-10%, 5%); } 60% { transform: translate(15%, 0); } 70% { transform: translate(0, 15%); } 80% { transform: translate(3%, 35%); } 90% { transform: translate(-10%, 10%); } }
 
-    .hero {
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin: 90px auto 70px;
-      text-align: center;
-      padding: 0 24px;
-    }
-    .tagline-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: var(--accent-dim);
-      border: 1px solid rgba(255, 106, 0, 0.3);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 24px;
-    }
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      margin-bottom: 20px;
-    }
-    .hero h1 span {
-      background: linear-gradient(135deg, #fff 30%, #ff8c00 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 36px;
-      font-size: 1.15rem;
-      color: var(--text-muted);
-    }
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #ff8c00, #ff4500);
-      color: #0b0c10;
-      font-size: 1.05rem;
-      font-weight: 800;
-      padding: 14px 32px;
-      border-radius: 14px;
-      text-decoration: none;
-      box-shadow: 0 8px 30px var(--accent-glow);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(255, 106, 0, 0.6);
-    }
-    .btn-discord {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(88, 101, 242, 0.15);
-      border: 1px solid rgba(88, 101, 242, 0.3);
-      color: #c7d2fe;
-      font-size: 1.05rem;
-      font-weight: 700;
-      padding: 14px 28px;
-      border-radius: 14px;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-    .btn-discord:hover {
-      background: rgba(88, 101, 242, 0.3);
-      color: #fff;
-      border-color: var(--discord);
-    }
-    .sub-download {
-      margin-top: 14px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
+  #ambient-glow { position: fixed; width: 800px; height: 800px; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); z-index: 0; filter: blur(60px); background: radial-gradient(circle, rgba(255, 85, 0, 0.12) 0%, transparent 60%); }
 
-    .features {
-      max-width: 1200px;
-      margin: 80px auto;
-      padding: 0 24px;
-    }
-    .section-title {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-    .section-title h2 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .section-title p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 30px;
-      backdrop-filter: blur(20px);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-hi);
-    }
-    .card-icon {
-      font-size: 28px;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-    .card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
+  /* Navigation */
+  nav { width: 100%; padding: 24px 5%; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo { width: 40px; height: 40px; background: var(--text-main); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--bg); font-family: 'Space Grotesk'; font-weight: 800; font-size: 22px; }
+  .brand-text h1 { font-family: 'Space Grotesk'; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+  .brand-text span { font-size: 12px; color: var(--cinder); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; font-weight: 500; font-size: 15px; transition: 0.2s; }
+  .nav-links a:hover { color: var(--text-main); }
+  
+  .btn-primary { background: var(--text-main); color: var(--bg); text-decoration: none; padding: 12px 24px; border-radius: 10px; font-family: 'Space Grotesk'; font-weight: 800; font-size: 15px; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+  .btn-secondary { background: var(--panel); color: var(--text-main); text-decoration: none; padding: 12px 24px; border-radius: 10px; font-family: 'Space Grotesk'; font-weight: 800; font-size: 15px; transition: 0.2s; border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 8px; }
+  .btn-secondary:hover { background: #18181b; border-color: #3f3f46; }
 
-    .cta-banner {
-      max-width: 1150px;
-      margin: 80px auto 100px;
-      padding: 45px 35px;
-      background: radial-gradient(circle at 100% 50%, rgba(255, 106, 0, 0.15), transparent 60%), #0c0e14;
-      border: 1px solid var(--border-hi);
-      border-radius: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-    .cta-banner h3 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .cta-banner p {
-      color: var(--text-muted);
-    }
+  /* Hero Section */
+  header { padding: 100px 5% 60px; text-align: center; position: relative; z-index: 10; max-width: 1000px; margin: 0 auto; }
+  .release-badge { display: inline-block; background: var(--cinder-dim); color: var(--cinder); border: 1px solid rgba(255,85,0,0.3); padding: 6px 16px; border-radius: 99px; font-family: 'JetBrains Mono'; font-size: 12px; font-weight: 700; margin-bottom: 24px; }
+  header h2 { font-family: 'Space Grotesk'; font-size: 64px; font-weight: 800; letter-spacing: -2px; line-height: 1.1; margin-bottom: 24px; }
+  header h2 span { color: var(--cinder); }
+  header p { font-size: 18px; color: var(--text-dim); line-height: 1.6; max-width: 600px; margin: 0 auto 40px; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 24px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-  </style>
+  /* Bento Feature Grid */
+  .bento-section { padding: 40px 5% 100px; max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 10; }
+  .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  
+  .bento-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; position: relative; overflow: hidden; transition: 0.3s ease; }
+  .bento-card:hover { border-color: #3f3f46; transform: translateY(-2px); }
+  
+  /* Glow Card Effect */
+  .glow-card::before { content: ""; position: absolute; inset: -1px; background: conic-gradient(from var(--angle), transparent 70%, var(--cinder) 100%); z-index: -1; animation: rotateGlow 3s linear infinite; opacity: 0; transition: opacity 0.3s ease; border-radius: calc(var(--radius) + 1px); }
+  .glow-card:hover::before { opacity: 1; }
+  @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes rotateGlow { to { --angle: 360deg; } }
+  .glow-card-inner { background: var(--panel); position: absolute; inset: 1px; border-radius: calc(var(--radius) - 1px); z-index: 0; }
+  .bento-card > * { position: relative; z-index: 1; }
+
+  /* Specific Layouts */
+  .span-2 { grid-column: span 2; }
+  .span-1 { grid-column: span 1; }
+  
+  .card-icon { font-size: 32px; margin-bottom: 20px; }
+  .bento-card h3 { font-family: 'Space Grotesk'; font-size: 24px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+  .bento-card p { color: var(--text-dim); font-size: 15px; line-height: 1.6; }
+
+  /* Footer */
+  footer { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 5%; text-align: center; position: relative; z-index: 10; color: var(--text-dim); font-size: 14px; }
+  
+  /* Responsive */
+  @media (max-width: 900px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .span-2, .span-1 { grid-column: span 1; }
+    header h2 { font-size: 48px; }
+  }
+</style>
 </head>
 <body>
 
-  <div class="glow-top"></div>
+<div class="noise"></div>
+<div id="ambient-glow"></div>
 
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <div class="logo-badge">🔥</div>
-        <span>CINDER CLIENT</span>
-      </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="https://discord.gg/" target="_blank">Community</a>
-        <a href="https://github.com/aryansxs9-crypto/Cinder-Launcher" target="_blank">GitHub</a>
-        <a href="#download" class="btn-nav">Get Client</a>
-      </div>
+<!-- Navigation -->
+<nav>
+  <div class="brand">
+    <div class="brand-logo">C</div>
+    <div class="brand-text">
+      <h1>CINDER</h1>
+      <span>V1.1.4 Available</span>
     </div>
-  </header>
+  </div>
+  <div class="nav-links">
+    <a href="https://github.com/aryansxs9-crypto/Cinder-Launcher" target="_blank">GitHub</a>
+    <a href="#" target="_blank">Discord</a>
+    <a href="https://github.com/aryansxs9-crypto/Cinder-Launcher/releases/latest" class="btn-primary">Download Free</a>
+  </div>
+</nav>
 
-  <section class="hero" id="download">
-    <div class="tagline-chip">✨ Cinder Client v1.0.1 Released</div>
-    <h1>Built for <span>Extreme Performance</span> & Zero Friction.</h1>
-    <p>A lightweight Minecraft launcher featuring G1GC memory optimization, 1-click Modrinth mod management, and built-in Discord Rich Presence.</p>
+<!-- Hero Section -->
+<header>
+  <div class="release-badge">✨ Cinder Client v1.1.4 Released</div>
+  <h2>Extreme Performance.<br><span>Zero Friction.</span></h2>
+  <p>A lightweight, Next-Gen Minecraft launcher engineered for maximum FPS, featuring G1GC memory optimization, 1-click Modrinth mods, and built-in Discord Rich Presence.</p>
+  <div class="hero-buttons">
+    <a href="https://github.com/aryansxs9-crypto/Cinder-Launcher/releases/latest" class="btn-primary">⬇️ Download for Windows</a>
+    <a href="#" class="btn-secondary">💬 Join Discord</a>
+  </div>
+  <p style="margin-top: 24px; font-size: 13px; font-family: 'JetBrains Mono';">Compatible with Windows 10/11 • 64-bit Installer</p>
+</header>
+
+<!-- Bento Grid Features -->
+<section class="bento-section">
+  <div class="bento-grid">
     
-    <div class="hero-actions">
-      <a href="https://github.com/aryansxs9-crypto/Cinder-Launcher/releases/latest" class="btn-primary" id="downloadBtn">
-        <span>⬇️ Download for Windows</span>
-      </a>
-      <a href="https://discord.gg/" target="_blank" class="btn-discord">
-        <span>💬 Join Discord</span>
-      </a>
-    </div>
-    <div class="sub-download">Compatible with Windows 10/11 • 64-bit Installer</div>
-  </section>
-
-  <section class="features" id="features">
-    <div class="section-title">
-      <h2>Why Choose Cinder?</h2>
-      <p>Engineered for maximum FPS and smooth frametime stability.</p>
+    <div class="bento-card span-2 glow-card">
+      <div class="glow-card-inner"></div>
+      <div class="card-icon">⚡</div>
+      <h3>Ultra FPS Optimizer</h3>
+      <p>Preconfigured with low-latency garbage collection (G1GC) and optimized JVM flags. We squeeze out every frame to eliminate stuttering and guarantee frametime stability on both high-end and low-end hardware.</p>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">⚡</div>
-        <h3>Ultra FPS Optimizer</h3>
-        <p>Preconfigured with low-latency garbage collection (G1GC) and optimized JVM flags to eliminate frame drops.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">🧩</div>
-        <h3>In-Built Mods Hub</h3>
-        <p>Directly search and install mods like Sodium, Iris, and Lithium via the Modrinth API in one click.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">🎮</div>
-        <h3>Discord Rich Presence</h3>
-        <p>Show your in-game name, current version, and live playtime status directly on your Discord profile.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">🌐</div>
-        <h3>Universal Version Support</h3>
-        <p>Seamlessly run any official release from 1.0 to 1.21+ across Vanilla, Fabric, and Forge.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">🔄</div>
-        <h3>Silent Auto-Updates</h3>
-        <p>Receive launcher updates automatically in the background directly through GitHub releases.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">🎨</div>
-        <h3>3D Skin Customizer</h3>
-        <p>Preview skins in 3D with animation support and drag-and-drop custom `.png` loading.</p>
-      </div>
+    <div class="bento-card span-1 glow-card">
+      <div class="glow-card-inner"></div>
+      <div class="card-icon">🧩</div>
+      <h3>In-Built Mods Hub</h3>
+      <p>Directly search, manage, and install mods like Sodium, Iris, and Lithium via the Modrinth API. Done in one click.</p>
     </div>
-  </section>
 
-  <section class="cta-banner">
-    <div>
-      <h3>Ready to elevate your game?</h3>
-      <p>Download Cinder Client and start playing with optimized settings today.</p>
+    <div class="bento-card span-1 glow-card">
+      <div class="glow-card-inner"></div>
+      <div class="card-icon">🎮</div>
+      <h3>Discord Rich Presence</h3>
+      <p>Show your in-game name, current version, and live playtime status directly on your Discord profile automatically.</p>
     </div>
-    <a href="https://github.com/aryansxs9-crypto/Ember-Launch/releases/latest" class="btn-primary">Download Cinder Free</a>
-  </section>
 
-  <footer>
-    <p>© 2026 Cinder Client. Not affiliated with Mojang Studios or Microsoft.</p>
-  </footer>
+    <div class="bento-card span-1 glow-card">
+      <div class="glow-card-inner"></div>
+      <div class="card-icon">🎨</div>
+      <h3>3D Skin Customizer</h3>
+      <p>Preview skins dynamically in 3D right on the home menu with animation support and drag-and-drop local `.png` loading.</p>
+    </div>
 
-  <script>
-    async function fetchLatestRelease() {
-      try {
-        const res = await fetch('https://api.github.com/repos/aryansxs9-crypto/Ember-Launch/releases/latest');
-        const data = await res.json();
-        const exeAsset = data.assets.find(a => a.name.endsWith('.exe'));
-        if (exeAsset) {
-          document.getElementById('downloadBtn').href = exeAsset.browser_download_url;
-        }
-      } catch (e) {}
-    }
-    fetchLatestRelease();
-  </script>
+    <div class="bento-card span-1 glow-card">
+      <div class="glow-card-inner"></div>
+      <div class="card-icon">🌐</div>
+      <h3>Universal Support</h3>
+      <p>Seamlessly run any official release from 1.0 to 1.21.4 across Vanilla, Fabric, and Forge setups using custom profiles.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 Cinder Client. Not affiliated with Mojang Studios or Microsoft.</p>
+</footer>
+
+<script>
+  // Dynamic Mouse Glow Effect
+  const glow = document.getElementById('ambient-glow');
+  document.addEventListener('mousemove', (e) => {
+    requestAnimationFrame(() => {
+      glow.style.left = `${e.clientX}px`;
+      glow.style.top = `${e.clientY}px`;
+    });
+  });
+</script>
+
 </body>
 </html>
